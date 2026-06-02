@@ -1,0 +1,32 @@
+[project]
+name = "language-helper"
+version = "0.1.0"
+description = "Android-ready language learning cards with SQLite knowledge graph and OpenAI-backed tutor agents."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+android = [
+    "kivy>=2.3.0",
+]
+apk = [
+    "buildozer>=1.6.0",
+    "cython==0.29.34",
+]
+openai-sdk = [
+    "openai>=1.93.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+language-helper = "language_helper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["language_helper*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
